@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aylune Mode</title>
+<meta name="description" content="Aylune Mode — luxury wears and accessories for men and women. Order directly on WhatsApp.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, assured luxury — few words, lots of air.
+   IDEA: a boutique's dressing room — velvet maroon walls, stone fittings, one lit mirror.
+   PICTURE: the "am" monogram as a medallion, circled by a slowly turning engraved ring.
+   COLOUR and TYPE: brand maroon + stone, nothing else; Instrument Serif + Manrope.
+   LAYOUT: maroon hero, stone ribbon, ivory collections, maroon founder, stone contact. */
+:root{--maroon:#2C0E13;--maroon-2:#3B161C;--stone:#DDD2C8;--stone-2:#EAE2DA;--ivory:#F7F3EE;--ink:#2C0E13;--muted:#6E5A57;--line:rgba(44,14,19,.14);--serif:"Instrument Serif",Georgia,serif;--sans:"Manrope",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(64px,9vw,128px) 0}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,52px)}
+.kicker{font-size:14px;font-weight:500;color:var(--muted);margin:0 0 14px}
+.lede{font-size:17px;max-width:56ch;margin:18px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;font:500 15px var(--sans);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .35s cubic-bezier(.2,.7,.2,1),background .3s,color .3s,border-color .3s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid #B08F86;outline-offset:3px}
+.btn-stone{background:var(--stone);color:var(--maroon)}.btn-stone:hover{background:#fff}
+.btn-ghost{border-color:rgba(221,210,200,.45);color:var(--stone)}.btn-ghost:hover{border-color:var(--stone);background:rgba(221,210,200,.08)}
+.btn-maroon{background:var(--maroon);color:var(--stone)}.btn-maroon:hover{background:var(--maroon-2)}
+.btn-line{border-color:var(--maroon);color:var(--maroon);background:transparent}.btn-line:hover{background:var(--maroon);color:var(--stone)}
+.btn svg{width:18px;height:18px}
+
+/* loader */
+.loader{position:fixed;inset:0;z-index:100;background:var(--maroon);display:grid;place-items:center;transition:clip-path 1s cubic-bezier(.8,0,.2,1);clip-path:inset(0 0 0 0)}
+.loader img{width:min(180px,40vw);opacity:0;transform:scale(.92);animation:monoIn 1.1s .15s cubic-bezier(.2,.7,.2,1) forwards}
+.loader.out{clip-path:inset(0 0 100% 0)}
+@keyframes monoIn{to{opacity:1;transform:scale(1)}}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .4s,box-shadow .4s,padding .4s;padding:20px 0}
+.nav.solid{background:rgba(44,14,19,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:12px 0;box-shadow:0 1px 0 rgba(221,210,200,.12)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.nav .brand img{height:30px;width:auto}
+.nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0}
+.nav ul a{color:var(--stone);text-decoration:none;font-size:15px;opacity:.85;transition:opacity .3s}
+.nav ul a:hover{opacity:1}
+.nav .btn{min-height:44px;padding:0 20px}
+@media(max-width:760px){.nav ul{display:none}}
+
+/* hero */
+.hero{position:relative;background:var(--maroon);color:var(--stone);min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:120px 0 80px}
+.hero::before{content:"";position:absolute;inset:-20%;background:radial-gradient(40% 45% at 72% 48%,rgba(221,210,200,.13),transparent 70%),radial-gradient(35% 40% at 10% 90%,rgba(120,40,52,.35),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center;width:100%}
+.hero .mark{width:min(480px,100%);margin-bottom:clamp(28px,4vw,48px)}
+.hero h1{font-size:clamp(40px,5.4vw,68px)}
+.hero h1 em{font-style:italic}
+.hero .lede{color:rgba(221,210,200,.82)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.reveal-h>*{opacity:0;transform:translateY(26px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.ready .reveal-h>*{opacity:1;transform:none}
+.ready .reveal-h>*:nth-child(2){transition-delay:.12s}.ready .reveal-h>*:nth-child(3){transition-delay:.24s}.ready .reveal-h>*:nth-child(4){transition-delay:.36s}
+
+.medal{position:relative;aspect-ratio:1;width:min(500px,100%);justify-self:center;display:grid;place-items:center;opacity:0;transform:scale(.94);transition:opacity 1.4s .3s,transform 1.4s .3s cubic-bezier(.2,.7,.2,1)}
+.ready .medal{opacity:1;transform:none}
+.medal .ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 48s linear infinite}
+.medal .ring text{fill:var(--stone);font:500 11.5px var(--sans);letter-spacing:.32em}
+.medal .disc{position:absolute;inset:16%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4A1E25,var(--maroon) 70%);box-shadow:inset 0 0 0 1px rgba(221,210,200,.22),0 40px 80px -30px rgba(0,0,0,.6)}
+.medal .disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(115deg,transparent 35%,rgba(221,210,200,.14) 50%,transparent 65%);background-size:250% 100%;animation:sheen 6s ease-in-out infinite}
+.medal .mono{position:relative;width:46%;animation:float 7s ease-in-out infinite}
+.medal .hair{position:absolute;inset:8%;border-radius:50%;border:1px solid rgba(221,210,200,.16)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sheen{0%,100%{background-position:120% 0}50%{background-position:-20% 0}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.scroll-cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:1px;height:46px;background:rgba(221,210,200,.25);overflow:hidden}
+.scroll-cue::after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:var(--stone);animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{to{top:100%}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.medal{width:min(340px,82vw);order:-1;margin-top:8px}.hero{padding-top:100px}.scroll-cue{display:none}}
+
+/* ribbon */
+.ribbon{background:var(--stone);color:var(--maroon);overflow:hidden;padding:22px 0;border-block:1px solid rgba(44,14,19,.08)}
+.ribbon .track{display:flex;width:max-content;animation:marquee 38s linear infinite}
+.ribbon span{font:italic 400 clamp(24px,3vw,34px) var(--serif);padding:0 26px;white-space:nowrap;display:flex;align-items:center;gap:52px}
+.ribbon span::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--maroon);opacity:.5}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* collections */
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,60px)}
+.head .lede{margin:0;max-width:44ch;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.card{position:relative;background:#fff;border:1px solid var(--line);border-radius:4px;padding:30px 28px 26px;display:flex;flex-direction:column;gap:14px;overflow:hidden;transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s,border-color .6s}
+.card::before{content:"";position:absolute;inset:auto 0 0 0;height:0;background:var(--maroon);transition:height .6s cubic-bezier(.7,0,.2,1);z-index:0}
+.card>*{position:relative;z-index:1;transition:color .5s}
+.card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -36px rgba(44,14,19,.5);border-color:transparent}
+.card:hover::before{height:100%}
+.card:hover,.card:hover .muted{color:var(--stone)}
+.card .ico{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--stone-2);transition:background .5s}
+.card:hover .ico{background:rgba(221,210,200,.14)}
+.card .ico svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:32px}
+.card .muted{color:var(--muted);margin:0;font-size:15.5px}
+.card a{margin-top:auto;padding-top:10px;font-weight:500;font-size:15px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.card a svg{width:16px;height:16px;transition:transform .4s}
+.card a:hover svg{transform:translateX(4px)}
+
+/* story */
+.story{background:var(--maroon);color:var(--stone);position:relative;overflow:hidden}
+.story .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,6vw,96px);align-items:center}
+.story .kicker{color:rgba(221,210,200,.65)}
+.story p{color:rgba(221,210,200,.84);max-width:58ch}
+.story .frame{position:relative;aspect-ratio:4/5;border-radius:999px 999px 6px 6px;background:linear-gradient(180deg,#3F1820,var(--maroon));border:1px solid rgba(221,210,200,.18);display:grid;place-items:center;overflow:hidden}
+.story .frame::before{content:"";position:absolute;inset:14px;border-radius:999px 999px 4px 4px;border:1px solid rgba(221,210,200,.12)}
+.story .frame img{width:54%;opacity:.95}
+.story .sig{margin-top:30px;display:flex;align-items:center;gap:16px}
+.story .sig b{font:italic 400 30px var(--serif);color:var(--stone)}
+.story .sig small{display:block;font-size:14px;color:rgba(221,210,200,.65)}
+.values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px;padding-top:32px;border-top:1px solid rgba(221,210,200,.16)}
+.values h4{font:400 24px var(--serif);margin:0 0 4px;color:var(--stone)}
+.values p{font-size:15px;margin:0}
+@media(max-width:860px){.story .wrap{grid-template-columns:1fr}.story .frame{max-width:340px;width:100%;margin:0 auto}}
+@media(max-width:560px){.values{grid-template-columns:1fr}}
+
+/* contact */
+.contact{background:var(--stone)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(36px,6vw,90px);align-items:start}
+.ways{display:grid;gap:12px;margin-top:34px}
+.way{display:flex;align-items:center;gap:16px;padding:18px 20px;background:rgba(255,255,255,.55);border:1px solid var(--line);border-radius:4px;text-decoration:none;transition:background .35s,transform .35s}
+.way:hover{background:#fff;transform:translateX(4px)}
+.way .i{flex:none;width:44px;height:44px;border-radius:50%;background:var(--maroon);color:var(--stone);display:grid;place-items:center}
+.way .i svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.way small{display:block;font-size:13px;color:var(--muted)}
+.way strong{font-weight:600;font-size:16px;white-space:nowrap}
+form{background:var(--ivory);border-radius:6px;padding:clamp(24px,4vw,44px);box-shadow:0 40px 80px -50px rgba(44,14,19,.45)}
+form h3{font-size:34px;margin-bottom:6px}
+form>p{margin:0 0 24px;color:var(--muted);font-size:15px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:560px){.row{grid-template-columns:1fr}.contact .wrap{grid-template-columns:1fr}}
+@media(max-width:860px){.contact .wrap{grid-template-columns:1fr}}
+label{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+.f{margin-bottom:16px}
+input,select,textarea{width:100%;font:16px var(--sans);color:var(--ink);background:#fff;border:1px solid rgba(44,14,19,.2);border-radius:4px;padding:12px 14px;min-height:48px;transition:border-color .3s}
+input:hover,select:hover,textarea:hover{border-color:rgba(44,14,19,.45)}
+textarea{min-height:120px;resize:vertical}
+.err{color:#9B2335;font-size:14px;min-height:20px;margin:-4px 0 10px}
+.send{display:flex;flex-wrap:wrap;gap:12px}
+.note{font-size:14px;color:var(--muted);margin:14px 0 0}
+
+/* footer */
+footer{background:var(--maroon);color:rgba(221,210,200,.75);padding:56px 0 40px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
+footer img{width:min(260px,70vw)}
+footer nav{display:flex;flex-wrap:wrap;gap:22px}
+footer a{text-decoration:none}footer a:hover{color:var(--stone)}
+
+.fab{position:fixed;right:20px;bottom:20px;z-index:40;width:58px;height:58px;border-radius:50%;background:var(--maroon);color:var(--stone);display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(44,14,19,.6);border:1px solid rgba(221,210,200,.3);transform:scale(0);transition:transform .5s cubic-bezier(.2,1.4,.4,1)}
+.fab.on{transform:scale(1)}
+.fab svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.fab::before{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid var(--maroon);animation:pulse 2.6s ease-out infinite}
+@keyframes pulse{from{transform:scale(1);opacity:.6}to{transform:scale(1.6);opacity:0}}
+
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.grid .rv:nth-child(3n+2){transition-delay:.1s}.grid .rv:nth-child(3n){transition-delay:.2s}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.reveal-h>*,.medal{opacity:1!important;transform:none!important}.loader{display:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="loader" id="loader" aria-hidden="true"><img src="assets/mono-stone.webp" alt=""></div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Aylune Mode home"><img src="assets/mono-stone.webp" alt="Aylune Mode"></a>
+    <ul>
+      <li><a href="#collections">Collections</a></li>
+      <li><a href="#story">Our story</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn btn-stone wa" href="#" target="_blank" rel="noopener" data-msg="Hello Aylune Mode, I'd like to make an enquiry.">Chat with us</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="reveal-h">
+        <img class="mark" src="assets/wordmark-stone.webp" alt="Aylune Mode">
+        <h1>Luxury wears and accessories, <em>chosen with care.</em></h1>
+        <p class="lede">Clothing, bags, shoes, watches, fragrance and fine accessories for men and women. Every piece is hand-picked for its quality, finish and staying power.</p>
+        <div class="cta">
+          <a class="btn btn-stone wa" href="#" target="_blank" rel="noopener" data-msg="Hello Aylune Mode, I'd like to see what's available.">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg>
+            Order on WhatsApp
+          </a>
+          <a class="btn btn-ghost" href="#collections">View collections</a>
+        </div>
+      </div>
+      <div class="medal" aria-hidden="true">
+        <svg class="ring" viewBox="0 0 400 400">
+          <defs><path id="circ" d="M200,200 m-176,0 a176,176 0 1,1 352,0 a176,176 0 1,1 -352,0"/></defs>
+          <text><textPath href="#circ">AYLUNE MODE · WEARS · BAGS · SHOES · WATCHES · FRAGRANCE · ACCESSORIES ·</textPath></text>
+        </svg>
+        <div class="hair"></div>
+        <div class="disc"></div>
+        <img class="mono" src="assets/mono-stone.webp" alt="">
+      </div>
+    </div>
+    <div class="scroll-cue" aria-hidden="true"></div>
+  </section>
+
+  <div class="ribbon" aria-hidden="true"><div class="track" id="track"></div></div>
+
+  <section class="band" id="collections">
+    <div class="wrap">
+      <div class="head rv">
+        <div>
+          <p class="kicker">Collections</p>
+          <h2>Everything luxury, in one place.</h2>
+        </div>
+        <p class="lede">Tell us what you're looking for and we'll send you photos, sizes and prices straight away.</p>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="band story" id="story">
+    <div class="wrap">
+      <div class="frame rv"><img src="assets/mono-stone.webp" alt="Aylune Mode monogram"></div>
+      <div class="rv">
+        <p class="kicker">Our story</p>
+        <h2>Made to be worn well.</h2>
+        <p class="lede">Aylune Mode is a luxury house for wears and accessories, built for people who value quality over noise. We choose every piece for its craft and finish, so you can dress with quiet confidence, whatever the occasion.</p>
+        <p>Every order is handled personally, from your first message to the moment your piece arrives.</p>
+        <div class="sig">
+          <div><b>Aisha Zakariyau</b><small>Founder, Aylune Mode</small></div>
+        </div>
+        <div class="values">
+          <div><h4>Curated</h4><p>Only pieces we'd wear ourselves.</p></div>
+          <div><h4>Personal</h4><p>Real people answer every message.</p></div>
+          <div><h4>For everyone</h4><p>Collections for men and women.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band contact" id="contact">
+    <div class="wrap">
+      <div class="rv">
+        <p class="kicker">Contact</p>
+        <h2>Let's find your next piece.</h2>
+        <p class="lede">Reach Aisha directly on WhatsApp, by phone or by email.</p>
+        <div class="ways">
+          <a class="way wa" href="#" target="_blank" rel="noopener" data-msg="Hello Aylune Mode, I'd like to make an enquiry.">
+            <span class="i"><svg viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg></span>
+            <span><small>WhatsApp</small><strong id="waText"></strong></span>
+          </a>
+          <a class="way" id="callLink" href="#">
+            <span class="i"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></span>
+            <span><small>Call</small><strong id="callText"></strong></span>
+          </a>
+          <a class="way" id="mailLink" href="#">
+            <span class="i"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+            <span><small>Email</small><strong id="mailText"></strong></span>
+          </a>
+        </div>
+      </div>
+
+      <form id="form" class="rv" novalidate>
+        <h3>Send an enquiry</h3>
+        <p>Fill this in and choose how to send it. Your message opens ready to go.</p>
+        <div class="row">
+          <div class="f"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
+          <div class="f"><label for="phone">Phone (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
+        </div>
+        <div class="f">
+          <label for="interest">I'm interested in</label>
+          <select id="interest" name="interest"></select>
+        </div>
+        <div class="f"><label for="msg">Message</label><textarea id="msg" name="msg" placeholder="Size, colour, budget or anything else we should know" required></textarea></div>
+        <p class="err" id="err" role="alert"></p>
+        <div class="send">
+          <a class="btn btn-maroon" id="sendWa" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg>
+            Send on WhatsApp
+          </a>
+          <a class="btn btn-line" id="sendMail" href="#">Send by email</a>
+        </div>
+        <p class="note" id="note">WhatsApp or your email app will open with your message filled in. Just tap send.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/wordmark-stone.webp" alt="Aylune Mode">
+    <nav><a href="#collections">Collections</a><a href="#story">Our story</a><a href="#contact">Contact</a></nav>
+    <span>© <span id="yr"></span> Aylune Mode. All rights reserved.</span>
+  </div>
+</footer>
+
+<a class="fab wa" id="fab" href="#" target="_blank" rel="noopener" aria-label="Chat with Aylune Mode on WhatsApp" data-msg="Hello Aylune Mode, I'd like to make an enquiry.">
+  <svg viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg>
+</a>
+
+<script>
+{
+  // ---- Business details: edit here ----
+  const PHONE_LOCAL = '08165099670';
+  const PHONE_INTL = '2348165099670';
+  const EMAIL = 'aishazakariyau4@gmail.com';
+  // --------------------------------------
+
+  const wa = t => 'https://wa.me/' + PHONE_INTL + '?text=' + encodeURIComponent(t);
+  const pretty = PHONE_LOCAL.replace(/(\d{4})(\d{3})(\d{4})/, '$1 $2 $3');
+
+  const cats = [
+    {n:'Clothing', d:'Statement pieces and everyday luxury for men and women.', i:'<path d="M12 5.5a1.8 1.8 0 1 1 1.8 1.8c-.9.3-1.8.9-1.8 1.8v.9"/><path d="M12 10 3 17h18z"/>'},
+    {n:'Bags', d:'Handbags, totes, clutches and travel bags.', i:'<path d="M5 9h14l-1 11H6z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/>'},
+    {n:'Shoes', d:'Heels, loafers, sneakers and sandals.', i:'<path d="M3 17h18v2H3z"/><path d="M3 17v-6c2 0 3 1 4 2 2 1 5 1 8 1.6 3 .6 6 1.4 6 2.4"/>'},
+    {n:'Watches', d:'Timepieces that finish every look.', i:'<circle cx="12" cy="12" r="6"/><path d="M9 6 9.5 3h5L15 6M9 18l.5 3h5l.5-3M12 9.5V12l1.8 1.2"/>'},
+    {n:'Fragrance', d:'Signature scents, for him and for her.', i:'<rect x="7" y="10" width="10" height="10" rx="1.5"/><path d="M10 7h4v3h-4zM11 4h2v3h-2z"/>'},
+    {n:'Jewellery & accessories', d:'Jewellery, sunglasses, belts and the finishing touches.', i:'<path d="M6 4h12l3 5-9 11L3 9z"/><path d="M3 9h18M9 4l3 5 3-5"/>'}
+  ];
+  const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  document.getElementById('grid').innerHTML = cats.map(c =>
+    '<article class="card rv"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">' + c.i + '</svg></span><h3>' + c.n + '</h3><p class="muted">' + c.d + '</p><a href="' + wa("Hello Aylune Mode, I'm interested in " + c.n.toLowerCase() + '. What do you have available?') + '" target="_blank" rel="noopener">Ask about ' + c.n.toLowerCase() + ' ' + arrow + '</a></article>'
+  ).join('');
+
+  const words = ['Clothing','Bags','Shoes','Watches','Fragrance','Jewellery','Accessories'];
+  const one = words.map(w => '<span>' + w + '</span>').join('');
+  document.getElementById('track').innerHTML = one + one + one + one;
+
+  const sel = document.getElementById('interest');
+  sel.innerHTML = cats.map(c => '<option>' + c.n + '</option>').join('') + '<option>Something else</option>';
+
+  document.querySelectorAll('a.wa').forEach(a => a.href = wa(a.dataset.msg));
+  document.getElementById('waText').textContent = pretty;
+  document.getElementById('callText').textContent = pretty;
+  document.getElementById('callLink').href = 'tel:+' + PHONE_INTL;
+  const mailWay = document.getElementById('mailLink'), sendMail = document.getElementById('sendMail');
+  if (EMAIL) {
+    document.getElementById('mailText').textContent = EMAIL;
+    mailWay.href = 'mailto:' + EMAIL;
+  } else { mailWay.style.display = 'none'; sendMail.style.display = 'none'; }
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // form
+  const f = document.getElementById('form'), err = document.getElementById('err'), nm = document.getElementById('name');
+  const body = () => {
+    const n = nm.value.trim(), p = f.phone.value.trim(), m = f.msg.value.trim();
+    return 'Hello Aisha, my name is ' + n + '.\nI\'m interested in: ' + f.interest.value + '.\n\n' + m + (p ? '\n\nMy phone: ' + p : '');
+  };
+  const check = e => {
+    if (!nm.value.trim() || !f.msg.value.trim()) { e.preventDefault(); err.textContent = 'Please add your name and a short message.'; (nm.value.trim() ? f.msg : nm).focus(); return false; }
+    err.textContent = ''; return true;
+  };
+  document.getElementById('sendWa').addEventListener('click', e => { if (check(e)) e.currentTarget.href = wa(body()); });
+  sendMail.addEventListener('click', e => { if (check(e)) e.currentTarget.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Enquiry from ' + nm.value.trim()) + '&body=' + encodeURIComponent(body()); });
+  f.addEventListener('submit', e => e.preventDefault());
+  f.addEventListener('input', () => { if (err.textContent && nm.value.trim() && f.msg.value.trim()) err.textContent = ''; });
+
+  // intro
+  const loader = document.getElementById('loader');
+  const start = () => { loader.classList.add('out'); document.body.classList.add('ready'); setTimeout(() => loader.remove(), 1100); };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) start(); else setTimeout(start, 1400);
+
+  // scroll
+  const nav = document.getElementById('nav'), fab = document.getElementById('fab');
+  const onScroll = () => { const y = scrollY; nav.classList.toggle('solid', y > 40); fab.classList.toggle('on', y > innerHeight * .6); };
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+}
+</script>
+</body>
+</html>
